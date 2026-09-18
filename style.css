@@ -1,0 +1,588 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+  --purple: #9b5cff;
+  --deep: #080314;
+  --gold: #ffd98a;
+  --white: #fff8ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, #29134e 0%, #100622 38%, #05020d 80%);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+#stars,
+#lanterns,
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  opacity: .65;
+  animation: twinkle 2s infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+  from { transform: scale(.6); opacity: .25; }
+  to { transform: scale(1.8); opacity: 1; }
+}
+
+.moon {
+  position: fixed;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  top: 9%;
+  right: 11%;
+  background: #fff6d4;
+  box-shadow: 0 0 35px #fff2b7, 0 0 100px rgba(255, 220, 120, .3);
+  opacity: .92;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  min-height: 100vh;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(25px) scale(.98);
+  transition: opacity .9s ease, transform .9s ease, visibility .9s;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: min(900px, 100%);
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+h1, h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: .85;
+  text-shadow: 0 0 30px rgba(155, 92, 255, .45);
+}
+
+h1 span {
+  color: #c795ff;
+}
+
+h2 {
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 28px 0 12px;
+  font-weight: 300;
+  color: #ded1ef;
+}
+
+.day-counter {
+  font-size: 13px;
+  letter-spacing: .5px;
+  color: var(--gold);
+  opacity: .85;
+  margin-bottom: 34px;
+  min-height: 18px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.magic-button,
+.next-button {
+  border: 1px solid rgba(255, 217, 138, .5);
+  border-radius: 999px;
+  padding: 15px 26px;
+  color: white;
+  background: rgba(105, 49, 177, .28);
+  backdrop-filter: blur(12px);
+  transition: .3s;
+}
+
+.magic-button:hover,
+.next-button:hover {
+  transform: translateY(-3px);
+  background: rgba(145, 82, 229, .45);
+  box-shadow: 0 10px 35px rgba(116, 55, 202, .3);
+}
+
+.card {
+  position: relative;
+  width: min(680px, 94vw);
+  max-height: 82vh;
+  overflow: auto;
+  padding: 48px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 28px;
+  background: rgba(18, 7, 36, .72);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0,0,0,.35);
+  z-index: 5;
+}
+
+.card-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: var(--purple);
+  filter: blur(90px);
+  opacity: .17;
+  top: -80px;
+  right: -50px;
+}
+
+.letter-text {
+  margin: 28px auto;
+  max-width: 570px;
+  color: #e6dcef;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.letter-text p {
+  margin-bottom: 17px;
+}
+
+.signature {
+  color: var(--gold);
+  margin-top: 30px;
+}
+
+.next-button {
+  margin-top: 5px;
+}
+
+.memory-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 50px 0 30px;
+  flex-wrap: wrap;
+}
+
+.memory {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 217, 138, .4);
+  color: white;
+  background: radial-gradient(circle, rgba(155,92,255,.3), rgba(29,10,55,.4));
+  box-shadow: inset 0 0 35px rgba(155,92,255,.18), 0 0 25px rgba(155,92,255,.08);
+  transition: .4s;
+}
+
+.memory:hover {
+  transform: scale(1.08);
+}
+
+.memory.opened {
+  border-color: var(--gold);
+  box-shadow: 0 0 45px rgba(255, 217, 138, .25);
+}
+
+.memory span {
+  display: block;
+  font-size: 48px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.memory small {
+  color: #cfc0df;
+}
+
+.memory-message {
+  min-height: 60px;
+  max-width: 650px;
+  margin: auto;
+  color: #f3eaff;
+  line-height: 1.7;
+  opacity: 0;
+  transition: .5s;
+}
+
+.memory-message.show {
+  opacity: 1;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lantern {
+  position: absolute;
+  bottom: -100px;
+  width: 28px;
+  height: 42px;
+  border-radius: 45% 45% 40% 40%;
+  background: linear-gradient(#fff0a8, #ffb93e);
+  box-shadow: 0 0 18px #ffd96e, 0 0 45px rgba(255, 181, 52, .75);
+  animation: rise linear forwards;
+}
+
+.lantern::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -6px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c77a25;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-120vh) translateX(var(--drift)) rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+/* corações flutuantes (efeito extra da tela final) */
+.heart-particle {
+  position: absolute;
+  bottom: -40px;
+  font-size: var(--size, 18px);
+  opacity: .9;
+  color: var(--hc, #d8a9ff);
+  text-shadow: 0 0 12px rgba(216, 169, 255, .6);
+  animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+  to {
+    transform: translateY(-115vh) translateX(var(--drift)) rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+.big-message {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 42px;
+  margin: 28px 0;
+}
+
+.music-button {
+  position: fixed;
+  z-index: 20;
+  top: 20px;
+  left: 20px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50px;
+  padding: 10px 16px;
+  color: #eee;
+  background: rgba(10, 3, 25, .45);
+  backdrop-filter: blur(10px);
+}
+
+/* pontinhos de progresso */
+.progress-dots {
+  position: fixed;
+  z-index: 20;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  transition: .4s;
+}
+
+.dot.visited {
+  background: rgba(255, 217, 138, .55);
+}
+
+.dot.active {
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(255, 217, 138, .8);
+  transform: scale(1.3);
+}
+
+/* galeria de fotos */
+.gallery-strip {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 20px 10px 34px;
+  margin: 10px auto 10px;
+  max-width: 100%;
+  scroll-snap-type: x proximity;
+}
+
+.gallery-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-strip::-webkit-scrollbar-thumb {
+  background: rgba(255, 217, 138, .35);
+  border-radius: 10px;
+}
+
+.polaroid {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  width: 190px;
+  background: #fdf9ff;
+  padding: 10px 10px 34px;
+  border-radius: 6px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .3s;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.gallery-empty-hint {
+  color: #cbb8e0;
+  font-size: 13px;
+  opacity: .7;
+  margin-top: 10px;
+}
+
+.final-signature {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 650px) {
+  .moon {
+    width: 90px;
+    height: 90px;
+    top: 8%;
+    right: 8%;
+  }
+
+  .card {
+    padding: 30px 22px;
+  }
+
+  .memory {
+    width: 125px;
+    height: 125px;
+  }
+
+  .polaroid {
+    width: 150px;
+  }
+
+  .polaroid img {
+    height: 150px;
+  }
+}
+
+/* =========================================
+   TELA FINAL — CARTA DE AMOR
+   ========================================= */
+
+.final-screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-items: flex-start;
+  padding: 70px 20px 60px;
+}
+
+.final-card {
+  position: relative;
+  z-index: 10;
+  width: min(850px, 94vw);
+  margin: auto;
+  padding: 50px 65px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 30px;
+  background: rgba(13, 5, 29, .82);
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, .45),
+    inset 0 0 80px rgba(155, 92, 255, .05);
+}
+
+.heart {
+  font-size: 65px;
+  margin: 5px 0 15px;
+  color: #d9a9ff;
+  text-shadow:
+    0 0 20px rgba(216, 169, 255, .7),
+    0 0 50px rgba(155, 92, 255, .4);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.12); }
+}
+
+.final-card h2 {
+  font-size: clamp(35px, 5vw, 55px);
+  line-height: 1.05;
+  margin-bottom: 35px;
+}
+
+.final-letter {
+  text-align: left;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.final-letter p {
+  color: #e7dff0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.9;
+  margin-bottom: 23px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.final-letter p.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-letter .love-message {
+  text-align: center;
+  color: #ffd98a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 35px;
+  margin-bottom: 30px;
+}
+
+.final-letter .special-message {
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  line-height: 1.5;
+  padding: 25px 20px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.final-card .final-signature {
+  color: #ffd98a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  line-height: 1.4;
+  margin: 30px 0;
+}
+
+.final-card .next-button {
+  margin-top: 5px;
+}
+
+/* =========================================
+   CELULAR
+   ========================================= */
+
+@media (max-width: 650px) {
+  .final-screen {
+    padding: 60px 12px 40px;
+  }
+
+  .final-card {
+    width: 96vw;
+    padding: 35px 23px;
+    border-radius: 24px;
+  }
+
+  .final-card .heart {
+    font-size: 52px;
+  }
+
+  .final-card h2 {
+    font-size: 38px;
+    margin-bottom: 28px;
+  }
+
+  .final-letter p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .final-letter .love-message {
+    font-size: 24px;
+  }
+
+  .final-letter .special-message {
+    font-size: 22px;
+    padding: 22px 10px;
+  }
+
+  .final-card .final-signature {
+    font-size: 24px;
+  }
+}
