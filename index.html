@@ -3,131 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uma noite só nossa 💜</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#050505">
+  <title>Uma mensagem para você</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #050505;
+      color: #e8e8e8;
+      font-family: Georgia, "Times New Roman", serif;
+      display: grid;
+      place-items: center;
+      padding: 32px 18px;
+    }
+    main {
+      width: min(100%, 720px);
+      padding: clamp(24px, 6vw, 56px);
+      border: 1px solid #242424;
+      background: #0b0b0b;
+      box-shadow: 0 18px 70px rgba(0,0,0,.45);
+    }
+    .eyebrow {
+      color: #929292;
+      font: 11px/1.5 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0 0 34px;
+    }
+    h1 {
+      color: #f4f4f4;
+      font-size: clamp(25px, 5vw, 36px);
+      font-weight: normal;
+      line-height: 1.25;
+      text-align: center;
+      margin: 0 0 36px;
+    }
+    .message {
+      font-size: clamp(17px, 2.5vw, 19px);
+      line-height: 1.9;
+      color: #d0d0d0;
+    }
+    .message p { margin: 0 0 22px; }
+    .signature {
+      margin-top: 42px;
+      text-align: center;
+      color: #a7a7a7;
+      font-size: 15px;
+      font-style: italic;
+    }
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: #555;
+      margin: 36px auto 0;
+    }
+    @media (max-width: 480px) {
+      body { padding: 16px 12px; }
+      main { padding: 28px 22px; }
+      .message { line-height: 1.75; }
+    }
+  </style>
 </head>
 <body>
-
-  <div id="stars"></div>
-  <div id="lanterns"></div>
-  <div id="hearts"></div>
-  <div class="moon"></div>
-
-  <button id="musicButton" class="music-button">🎵 Música</button>
-
-  <div class="progress-dots" id="progressDots">
-    <span class="dot active" data-screen="intro"></span>
-    <span class="dot" data-screen="letter"></span>
-    <span class="dot" data-screen="memories"></span>
-    <span class="dot" data-screen="gallery"></span>
-    <span class="dot" data-screen="wish"></span>
-    <span class="dot" data-screen="final"></span>
-  </div>
-
   <main>
-    <section id="intro" class="screen active">
-      <div class="content">
-        <p class="eyebrow">uma pequena surpresa</p>
-        <h1>Ei... <span>loirinha.</span></h1>
-        <p class="subtitle">Eu fiz uma coisa especialmente para você.</p>
-        <p id="dayCounter" class="day-counter"></p>
-        <button id="startButton" class="magic-button">✨ Acender a primeira luz</button>
-      </div>
+    <p class="eyebrow"></p>
+    <h1>Para minha loirinha</h1>
+
+    <section class="message">
+      <p>Sinceramente, eu não sei nem o que falar. Eu não esperava que você fosse excluir os presentes que me deu. Eles eram minha última esperança, minha última forma de ter você por perto. Isso me destruiu muito.</p>
+
+      <p>Estou escrevendo isso e nem sei se você vai ler. Provavelmente não. Confesso que este é meu último ato de tentar me aproximar de você.</p>
+
+      <p>Eu te amei muito, ainda te amo, e sei que esse sentimento não vai passar tão cedo. Se um dia você ler isso, tenha certeza de que largaria o que estivesse fazendo para ter você de volta. Espero muito que o destino ainda una a gente. Você sabe onde me encontrar, e eu vou estar aqui.</p>
+
+      <p>Fique bem, minha loirinha. Sinto muito a sua falta todos os dias.</p>
+
+      <p>Não excluí seus presentes, apenas os tirei do ar momentaneamente. Os arquivos continuam comigo, caso um dia você queira. Vou guardá-los, pois representam uma esperança para mim.</p>
+
+      <p>Te amo e amarei eternamente, minha princesinha.</p>
     </section>
 
-    <section id="letter" class="screen">
-      <div class="card">
-        <div class="card-glow"></div>
-        <p class="eyebrow">uma carta para você</p>
-        <h2>Se eu pudesse guardar uma pessoa em uma noite...</h2>
-        <div class="letter-text">
-          <p>Eu escolheria você minha gatinha.</p>
-          <p>
-            Talvez eu não saiba explicar perfeitamente tudo o que sinto,
-            então resolvi tentar fazer uma coisinha diferente: criei esse pequeno lugar
-            para te lembrar do quanto você é especial para mim.
-          </p>
-          <p>
-            Cada detalhe aqui foi pensado com carinho, com coisinhas que sei que você gosta, isso ate parece simples porque você merece o mundo meu amor.
-          </p>
-          <p class="signature">Com carinho, <strong>seu gatinho 💜</strong></p>
-        </div>
-        <button class="next-button" data-next="memories">Continuar ✨</button>
-      </div>
-    </section>
-
-    <section id="memories" class="screen">
-      <div class="content">
-        <p class="eyebrow">algumas coisas que eu queria te dizer</p>
-        <h2>Abra as estrelas...</h2>
-        <div class="memory-grid">
-          <button class="memory" data-message="Seu sorriso tem um jeito muito bonito de melhorar meu dia e transformar tudo em um momento mais especial. 💜">
-            <span>✦</span><small>estrelinha 01...</small>
-          </button>
-          <button class="memory" data-message="Eu amo seu jeitinho de levar a vida, você me inspira em muitas coisas mesmo sem perceber, meu amor. ✨">
-            <span>✦</span><small>estrelinha 02...</small>
-          </button>
-          <button class="memory" data-message="E, entre tantas pessoas no mundo, fico feliz que nossos caminhos tenham se encontrado, te amo muito, minha gatinha. 🌙">
-            <span>✦</span><small>estrelinha 03...</small>
-          </button>
-        </div>
-        <div id="memoryMessage" class="memory-message"></div>
-        <button id="lanternButton" class="magic-button hidden">🏮 Fazer um pedido</button>
-      </div>
-    </section>
-
-    <section id="gallery" class="screen">
-      <div class="content">
-        <p class="eyebrow">alguns momentos nossos</p>
-        <h2>Fotos que guardo com carinho</h2>
-        <div class="gallery-strip" id="galleryStrip"></div>
-        <button class="next-button" data-next="wish">Continuar ✨</button>
-      </div>
-    </section>
-
-    <section id="wish" class="screen">
-      <div class="content">
-        <p class="eyebrow">agora olhe para o céu</p>
-        <h2>Alguns desejos a gente não conta para ninguém...</h2>
-        <p class="big-message">Mas esse eu vou contar.</p>
-        <button id="revealButton" class="magic-button">💜 Revelar</button>
-      </div>
-    </section>
-
-    <section id="final" class="screen final-screen">
-      <div class="final-card">
-        <p class="eyebrow">mensagem desbloqueada</p>
-        <div class="heart">♥</div>
-        <h2>Você é muito especial para mim.</h2>
-
-        <div class="final-letter">
-          <p>Espero que, sempre que você olhar para essa página, lembre que existe alguém que colocou um pedacinho do próprio coração em cada detalhe dela. Talvez me faltem palavras para conseguir descrever tudo o que sinto, mas quero que você saiba, minha vidinha, que eu te amo de uma forma que às vezes nem sei explicar.</p>
-
-          <p>Você, mesmo sem perceber, me ensinou tantas coisas. Me fez enxergar a vida de outras formas, me fez crescer e, principalmente, me tornou uma pessoa melhor. Ter você na minha vida mudou muita coisa em mim, e eu sou muito grato por cada momento, cada conversa, cada sorriso e cada lembrança que construímos juntos.</p>
-
-          <p>Eu sei que isso aqui pode parecer uma coisinha simples, mas fiz cada detalhe com todo o meu coração e com todo o amor que sinto por você. Queria criar alguma coisa que fosse só sua, para que você pudesse guardar não apenas como um presente, mas como uma pequena lembrança do quanto você é importante para mim.</p>
-
-          <p>Aproveita muito o seu dia, minha princesa. 💜 E, por favor, nunca deixe de ser essa pessoa incrível que você é. Continue mantendo esse seu sorriso lindo, que consegue levar luz por onde você passa e tornar tudo um pouquinho mais bonito.</p>
-
-          <p>Tenho certeza de que todas as pessoas que têm a sorte de estar ao seu redor sentem orgulho da mulher que você se tornou. Você é dedicada, determinada e coloca o coração em tudo o que faz. E eu tenho certeza de que ainda vai conquistar coisas enormes na sua vida, porque você merece chegar muito, muito longe.</p>
-
-          <p>Eu espero poder estar por perto para ver cada uma dessas conquistas, comemorar suas vitórias, te apoiar nos dias difíceis e continuar criando memórias ao seu lado.</p>
-
-          <p class="love-message">Eu te amo demaissss, minha gatinha. ❤️<br>Nunca, nunca se esqueça disso.</p>
-
-          <p class="special-message"><strong>Você é muito especial para mim. Mais do que talvez eu consiga colocar em palavras.</strong></p>
-        </div>
-
-        <p class="final-signature">💜 Com carinho, sempre, seu gatinho.</p>
-        <button id="restartButton" class="next-button">Recomeçar a noite ✨</button>
-      </div>
-    </section>
+    <div class="divider"></div>
+    <p class="signature">Rebordosa Rê Saca: 1:54</p>
   </main>
-
-  <audio id="music" loop>
-    <source src="musica/musica.mp3" type="audio/mpeg">
-  </audio>
-
-  <script src="script.js"></script>
 </body>
 </html>
